@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVA</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0a0b10; --panel:#13141c; --panel2:#1b1d28; --line:#262836;
+  --ink:#f3f4f8; --dim:#9aa0ae; --accent:#ff2d55; --accent-ink:#ffffff;
+  --radius:12px; color-scheme:dark;
+}
+*{box-sizing:border-box; min-width:0}
+html,body{margin:0; height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.5 Inter,system-ui,sans-serif;
+  overflow-x:clip; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif}
+img{max-width:100%; display:block}
+button{font:inherit; color:inherit; cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:none}
+.focusable{transition:transform .12s, box-shadow .12s}
+.focusable:focus{transform:scale(1.06); box-shadow:0 0 0 3px var(--accent), 0 10px 30px #000a; z-index:2; position:relative}
+@media (prefers-reduced-motion:reduce){.focusable{transition:none}}
+
+/* top bar */
+.top{position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:14px;
+  padding:14px clamp(16px,4vw,48px); background:linear-gradient(#0a0b10, #0a0b10cc 70%, transparent);}
+.brand{font-weight:700; font-size:22px; letter-spacing:.5px; display:flex; align-items:center; gap:9px}
+.brand b{color:var(--accent)}
+.spark{width:14px; height:14px; border-radius:3px; background:var(--accent); box-shadow:0 0 14px var(--accent); transform:rotate(45deg)}
+.top .sp{flex:1}
+.search{display:flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--line);
+  border-radius:999px; padding:9px 14px; min-width:0; width:min(320px,42vw)}
+.search input{flex:1; background:none; border:0; color:var(--ink); font-size:16px; min-width:0}
+.search input::placeholder{color:var(--dim)}
+.search svg{width:18px; height:18px; flex:none; fill:var(--dim)}
+
+/* hero */
+.hero{position:relative; height:min(78vh,620px); min-height:420px; display:flex; align-items:flex-end;
+  margin-top:-64px; overflow:hidden}
+.hero__bg{position:absolute; inset:0; background-size:cover; background-position:center top; transform:scale(1.02)}
+.hero__scrim{position:absolute; inset:0;
+  background:linear-gradient(90deg,#0a0b10 2%, #0a0b1099 34%, transparent 72%),
+             linear-gradient(0deg,#0a0b10 4%, transparent 46%)}
+.hero__in{position:relative; padding:0 clamp(16px,5vw,56px) clamp(26px,5vw,56px); max-width:760px}
+.kick{display:inline-flex; align-items:center; gap:8px; color:var(--accent); font-weight:600;
+  font-size:13px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px}
+.kick::before{content:""; width:22px; height:2px; background:var(--accent)}
+.hero h1{font-size:clamp(30px,5.5vw,60px); line-height:1.02; margin:0 0 12px; font-weight:700}
+.meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; color:var(--dim); font-size:14px; margin-bottom:14px}
+.meta .score{color:#ffd84a; font-weight:600}
+.meta .dot{width:4px; height:4px; border-radius:50%; background:var(--dim)}
+.tag{border:1px solid var(--line); border-radius:999px; padding:2px 10px; font-size:12px; color:var(--ink)}
+.hero p{color:#dfe2ea; font-size:clamp(14px,1.6vw,17px); margin:0 0 20px;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.cta{display:flex; flex-wrap:wrap; gap:12px}
+.btn{display:inline-flex; align-items:center; gap:9px; border:1px solid var(--line);
+  background:var(--panel2); color:var(--ink); padding:13px 22px; border-radius:10px; font-weight:600; font-size:16px}
+.btn svg{width:18px; height:18px; fill:currentColor}
+.btn--primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.hero__dots{position:absolute; right:clamp(16px,5vw,56px); bottom:clamp(26px,5vw,56px); display:flex; gap:8px}
+.hero__dots button{width:9px; height:9px; padding:0; border-radius:50%; border:0; background:#ffffff40}
+.hero__dots button[aria-current=true]{background:var(--accent); width:26px; border-radius:999px}
+
+/* rows */
+.rows{padding:18px 0 60px; display:flex; flex-direction:column; gap:30px}
+.row__head{display:flex; align-items:baseline; gap:12px; padding:0 clamp(16px,5vw,56px); margin-bottom:12px}
+.row__head h2{font-size:clamp(17px,2.2vw,22px); margin:0; font-weight:700}
+.row__head span{color:var(--dim); font-size:13px}
+.track{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x proximity;
+  padding:6px clamp(16px,5vw,56px); scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start; flex:0 0 auto; width:clamp(118px,15vw,172px); border:0; background:none; padding:0; text-align:left}
+.poster{position:relative; width:100%; aspect-ratio:2/3; border-radius:var(--radius); overflow:hidden;
+  background:linear-gradient(145deg,#1b1d28,#111219); border:1px solid var(--line)}
+.poster img{width:100%; height:100%; object-fit:cover}
+.poster .ph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:12px;
+  font-family:"Space Grotesk"; font-weight:700; font-size:15px; text-align:center; color:#c9ccd6;
+  background:radial-gradient(120% 90% at 50% 0%, #2a2d3d, #111219)}
+.poster .rank{position:absolute; left:8px; top:8px; background:#000a; color:#fff; font-size:12px; font-weight:600;
+  padding:3px 8px; border-radius:7px; backdrop-filter:blur(4px)}
+.card h3{font-size:13.5px; font-weight:500; margin:9px 2px 2px; line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.card small{color:var(--dim); font-size:12px; padding:0 2px}
+
+/* detail modal */
+.modal{position:fixed; inset:0; z-index:80; display:none; align-items:flex-end; justify-content:center}
+.modal[open]{display:flex}
+.modal__scrim{position:absolute; inset:0; background:#000c; backdrop-filter:blur(3px)}
+.sheet{position:relative; width:min(900px,100%); max-height:94vh; overflow:auto; background:var(--panel);
+  border:1px solid var(--line); border-radius:20px 20px 0 0}
+@media(min-width:720px){.modal{align-items:center} .sheet{border-radius:20px}}
+.sheet__bg{position:relative; aspect-ratio:16/8; background-size:cover; background-position:center top; background-color:#111219}
+.sheet__bg::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg,var(--panel) 2%,transparent 60%)}
+.sheet__x{position:absolute; right:12px; top:12px; z-index:3; width:40px; height:40px; border-radius:50%;
+  border:0; background:#000a; color:#fff; font-size:20px; backdrop-filter:blur(4px)}
+.sheet__body{position:relative; margin-top:-70px; padding:0 clamp(18px,4vw,34px) 34px}
+.sheet__body h2{font-size:clamp(24px,4vw,38px); margin:0 0 10px}
+.sheet__body .overview{color:#dfe2ea; max-width:640px; margin:14px 0 22px}
+.where{margin-top:8px}
+.where h4{font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--dim); margin:0 0 10px}
+.provs{display:flex; flex-wrap:wrap; gap:10px}
+.prov{display:flex; align-items:center; gap:9px; background:var(--panel2); border:1px solid var(--line);
+  border-radius:10px; padding:8px 12px; font-size:14px; font-weight:500}
+.prov img{width:30px; height:30px; border-radius:7px}
+.where .none{color:var(--dim); font-size:14px}
+
+/* setup + loading */
+.setup{min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px}
+.setup__card{width:min(520px,100%); background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:clamp(22px,5vw,36px)}
+.setup .brand{font-size:30px; margin-bottom:6px}
+.setup p{color:var(--dim); margin:0 0 20px}
+.steps{list-style:none; counter-reset:s; padding:0; margin:0 0 22px; display:flex; flex-direction:column; gap:14px}
+.steps li{counter-increment:s; position:relative; padding-left:42px; line-height:1.45}
+.steps li::before{content:counter(s); position:absolute; left:0; top:-2px; width:28px; height:28px; border-radius:50%;
+  background:var(--accent); color:#fff; font-weight:700; display:grid; place-items:center; font-size:14px}
+.steps a{color:var(--accent); font-weight:600}
+.field{display:flex; gap:10px; flex-wrap:wrap}
+.field input{flex:1; min-width:180px; background:#0c0d13; border:1px solid var(--line); color:var(--ink);
+  border-radius:10px; padding:13px 14px; font-size:16px}
+.field button{background:var(--accent); color:#fff; border:0; border-radius:10px; padding:13px 20px; font-weight:600}
+.err{color:#ff6b7d; font-size:14px; margin-top:12px; min-height:18px}
+.loading{display:grid; place-items:center; height:70vh; color:var(--dim); gap:14px}
+.spin{width:38px; height:38px; border:3px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none !important}
+.foot{color:var(--dim); font-size:12px; text-align:center; padding:0 16px 30px}
+.foot a{color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div id="setup" class="setup hidden">
+  <div class="setup__card">
+    <div class="brand"><span class="spark"></span>NO<b>VA</b></div>
+    <p>Your movie & TV app. It runs on a free movie database — grab a key once and you're set.</p>
+    <ol class="steps">
+      <li>Make a free account at <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>.</li>
+      <li>Open <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Settings → API</a> and request an API key (choose “Developer”, it’s free and instant).</li>
+      <li>Copy the <b>API Key (v3 auth)</b> and paste it below.</li>
+    </ol>
+    <div class="field">
+      <input id="keyInput" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="Paste your TMDB API key">
+      <button id="keySave">Start</button>
+    </div>
+    <div class="err" id="setupErr"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand"><span class="spark"></span>NO<b>VA</b></div>
+    <div class="sp"></div>
+    <form class="search" id="searchForm">
+      <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 105.3 14l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg>
+      <input id="searchInput" type="search" placeholder="Search films, series…" aria-label="Search">
+    </form>
+  </header>
+
+  <section class="hero" id="hero" aria-label="Featured"></section>
+  <div class="rows" id="rows"></div>
+  <div class="loading" id="loading"><div class="spin"></div><div>Loading your picks…</div></div>
+  <p class="foot">Data & artwork from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. <a href="#" id="reset">Change key</a></p>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Title details">
+  <div class="modal__scrim" data-close></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+{
+  const IMG = "https://image.tmdb.org/t/p/";
+  const GENRES = {28:"Action",12:"Adventure",16:"Animation",35:"Comedy",80:"Crime",99:"Documentary",18:"Drama",10751:"Family",14:"Fantasy",36:"History",27:"Horror",10402:"Music",9648:"Mystery",10749:"Romance",878:"Sci-Fi",53:"Thriller",10752:"War",37:"Western",10759:"Action & Adventure",10765:"Sci-Fi & Fantasy"};
+  const RED = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  const $ = s => document.querySelector(s);
+  const store = {
+    get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
+    set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},
+    del:k=>{try{localStorage.removeItem(k)}catch(e){}}
+  };
+  function h(tag, props, ...kids){
+    const el = document.createElement(tag);
+    for(const k in (props||{})){
+      const v = props[k];
+      if(k==="class") el.className=v;
+      else if(k==="style") el.style.cssText=v;
+      else if(k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if(k==="text") el.textContent=v;
+      else if(v!=null) el.setAttribute(k, v);
+    }
+    for(const c of kids) if(c!=null) el.append(c);
+    return el;
+  }
+
+  let KEY = store.get("tmdb_key") || "";
+  async function api(path, params){
+    const u = new URL("https://api.themoviedb.org/3/"+path);
+    u.searchParams.set("api_key", KEY);
+    u.searchParams.set("language","en-US");
+    for(const k in (params||{})) u.searchParams.set(k, params[k]);
+    const r = await fetch(u);
+    if(!r.ok){ const e = new Error("api"); e.status=r.status; throw e; }
+    return r.json();
+  }
+  const year = d => (d||"").slice(0,4);
+  const img = (p,size) => p ? IMG+size+p : "";
+
+  /* ---------- setup screen ---------- */
+  function showSetup(msg){
+    $("#app").classList.add("hidden");
+    $("#setup").classList.remove("hidden");
+    $("#setupErr").textContent = msg||"";
+    $("#keyInput").value = KEY;
+  }
+  $("#keySave").addEventListener("click", trySave);
+  $("#keyInput").addEventListener("keydown", e=>{ if(e.key==="Enter") trySave(); });
+  async function trySave(){
+    const v = $("#keyInput").value.trim();
+    if(!v){ $("#setupErr").textContent="Paste your key first."; return; }
+    $("#setupErr").textContent="Checking…";
+    KEY = v;
+    try{
+      await api("configuration");
+      store.set("tmdb_key", v);
+      $("#setup").classList.add("hidden");
+      $("#app").classList.remove("hidden");
+      boot();
+    }catch(e){
+      KEY="";
+      $("#setupErr").textContent = e.status===401 ? "That key didn’t work — double-check you copied the v3 key." : "Couldn’t reach the database. Check your connection and try again.";
+    }
+  }
+  $("#reset").addEventListener("click", e=>{ e.preventDefault(); store.del("tmdb_key"); KEY=""; showSetup(); });
+
+  /* ---------- hero ---------- */
+  let heroItems=[], heroIdx=0, heroTimer=null;
+  function renderHero(){
+    const it = heroItems[heroIdx]; if(!it) return;
+    const genres = (it.genre_ids||[]).map(g=>GENRES[g]).filter(Boolean).slice(0,3);
+    const hero = $("#hero");
+    hero.replaceChildren(
+      h("div",{class:"hero__bg", style:`background-image:url('${img(it.backdrop_path,"w1280")||img(it.poster_path,"w780")}')`}),
+      h("div",{class:"hero__scrim"}),
+      h("div",{class:"hero__in"},
+        h("span",{class:"kick"}, it.media_type==="tv"?"Featured series":"Featured film"),
+        h("h1",{text: it.title||it.name}),
+        h("div",{class:"meta"},
+          it.vote_average ? h("span",{class:"score", text:"★ "+it.vote_average.toFixed(1)}) : null,
+          it.vote_average ? h("span",{class:"dot"}) : null,
+          h("span",{text: year(it.release_date||it.first_air_date)||"—"}),
+          ...genres.flatMap(g=>[h("span",{class:"dot"}), h("span",{class:"tag", text:g})])
+        ),
+        h("p",{text: it.overview||"No description available."}),
+        h("div",{class:"cta"},
+          h("button",{class:"btn btn--primary focusable", onclick:()=>openDetail(it)},
+            h("span",{text:"Where to watch"})),
+          h("button",{class:"btn focusable", onclick:()=>openDetail(it,true)},
+            h("span",{text:"Details & trailer"}))
+        )
+      ),
+      h("div",{class:"hero__dots"}, ...heroItems.map((_,i)=>
+        h("button",{"aria-current": String(i===heroIdx), "aria-label":"Featured "+(i+1),
+          onclick:()=>{heroIdx=i; renderHero(); restartHero();}})))
+    );
+  }
+  function restartHero(){
+    clearInterval(heroTimer);
+    if(RED || heroItems.length<2) return;
+    heroTimer = setInterval(()=>{ heroIdx=(heroIdx+1)%heroItems.length; renderHero(); }, 9000);
+  }
+
+  /* ---------- rows ---------- */
+  function card(it, rank){
+    const title = it.title||it.name||"Untitled";
+    const poster = img(it.poster_path,"w342");
+    const pane = h("div",{class:"poster"});
+    if(poster){
+      const im = h("img",{loading:"lazy", alt:"", src:poster});
+      im.addEventListener("error",()=>{ im.remove(); pane.append(h("div",{class:"ph", text:title})); });
+      pane.append(im);
+    } else pane.append(h("div",{class:"ph", text:title}));
+    if(rank) pane.append(h("div",{class:"rank", text:"#"+rank}));
+    return h("button",{class:"card focusable", onclick:()=>openDetail(it)},
+      pane,
+      h("h3",{text:title}),
+      h("small",{text: year(it.release_date||it.first_air_date)||""})
+    );
+  }
+  function row(title, items, note, ranked){
+    items = (items||[]).filter(x=>x && (x.poster_path||x.backdrop_path||x.title||x.name));
+    if(!items.length) return null;
+    return h("section",{class:"rowsec"},
+      h("div",{class:"row__head"}, h("h2",{text:title}), note?h("span",{text:note}):null),
+      h("div",{class:"track"}, ...items.map((it,i)=>card(it, ranked?i+1:0)))
+    );
+  }
+
+  /* ---------- detail modal ---------- */
+  const modal = $("#modal");
+  modal.addEventListener("click", e=>{ if(e.target.dataset.close!=null) closeModal(); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+  function closeModal(){ modal.removeAttribute("open"); document.body.style.overflow=""; }
+
+  async function openDetail(it, focusTrailer){
+    const type = it.media_type || (it.first_air_date||it.name && !it.title ? "tv":"movie");
+    const id = it.id;
+    modal.setAttribute("open",""); document.body.style.overflow="hidden";
+    const sheet = $("#sheet");
+    sheet.replaceChildren(
+      h("button",{class:"sheet__x", "aria-label":"Close", "data-close":"", onclick:closeModal, text:"✕"}),
+      h("div",{class:"sheet__bg", style:`background-image:url('${img(it.backdrop_path,"w1280")}')`}),
+      h("div",{class:"sheet__body"},
+        h("h2",{text: it.title||it.name}),
+        h("div",{class:"loading", style:"height:120px"}, h("div",{class:"spin"}))
+      )
+    );
+    let data={};
+    try{ data = await api(`${type}/${id}`, {append_to_response:"videos,watch/providers"}); }catch(e){}
+    const body = sheet.querySelector(".sheet__body");
+    const genres = (data.genres||[]).map(g=>g.name).slice(0,4);
+    const run = data.runtime || (data.episode_run_time&&data.episode_run_time[0]);
+    const trailer = (data.videos&&data.videos.results||[]).find(v=>v.site==="YouTube" && /Trailer|Teaser/.test(v.type));
+    const prov = data["watch/providers"]&&data["watch/providers"].results&&data["watch/providers"].results.US;
+    const flat = (prov&&(prov.flatrate||prov.free||prov.ads))||[];
+
+    body.replaceChildren(
+      h("h2",{text: it.title||it.name}),
+      h("div",{class:"meta"},
+        it.vote_average?h("span",{class:"score", text:"★ "+it.vote_average.toFixed(1)}):null,
+        it.vote_average?h("span",{class:"dot"}):null,
+        h("span",{text: year(it.release_date||it.first_air_date||data.release_date||data.first_air_date)||"—"}),
+        run?h("span",{class:"dot"}):null, run?h("span",{text: run+" min"}):null,
+        ...genres.flatMap(g=>[h("span",{class:"dot"}), h("span",{class:"tag", text:g})])
+      ),
+      h("div",{class:"cta", style:"margin:16px 0 6px"},
+        trailer ? h("a",{class:"btn btn--primary focusable", target:"_blank", rel:"noopener",
+          href:"https://www.youtube.com/watch?v="+trailer.key},
+          h("svg",{viewBox:"0 0 24 24"}, svgPath("M8 5v14l11-7z")), h("span",{text:"Play trailer"})) : null
+      ),
+      h("p",{class:"overview", text: it.overview||data.overview||"No description available."}),
+      h("div",{class:"where"},
+        h("h4",{text:"Where to watch (US)"}),
+        flat.length
+          ? h("div",{class:"provs"}, ...flat.map(p=>h("div",{class:"prov"},
+              p.logo_path?h("img",{src:img(p.logo_path,"w92"), alt:""}):null,
+              h("span",{text:p.provider_name}))))
+          : h("div",{class:"none", text:"No US streaming listing right now. Try searching it in Tubi, Pluto, or YouTube."})
+      )
+    );
+    if(focusTrailer){ const t=body.querySelector("a.btn"); if(t) t.focus(); }
+  }
+  function svgPath(d){ const p=document.createElementNS("http://www.w3.org/2000/svg","path"); p.setAttribute("d",d); return p; }
+
+  /* ---------- search ---------- */
+  let searchTimer=null;
+  $("#searchForm").addEventListener("submit", e=>e.preventDefault());
+  $("#searchInput").addEventListener("input", e=>{
+    clearTimeout(searchTimer);
+    const q = e.target.value.trim();
+    searchTimer = setTimeout(()=>runSearch(q), 350);
+  });
+  async function runSearch(q){
+    const rows = $("#rows");
+    if(!q){ renderHome(); return; }
+    $("#hero").classList.add("hidden");
+    try{
+      const d = await api("search/multi",{query:q, include_adult:"false"});
+      const items = (d.results||[]).filter(x=>x.media_type!=="person");
+      rows.replaceChildren(row(`Results for “${q}”`, items) || h("div",{class:"loading", style:"height:40vh", text:"Nothing found."}));
+    }catch(e){ rows.replaceChildren(h("div",{class:"loading",style:"height:40vh",text:"Search failed."})); }
+  }
+
+  /* ---------- home ---------- */
+  let home=null;
+  async function boot(){
+    $("#loading").classList.remove("hidden");
+    $("#rows").replaceChildren();
+    try{
+      const [trend, popM, topM, trendTv, popTv, action, horror, scifi, comedy] = await Promise.all([
+        api("trending/movie/week"), api("movie/popular"), api("movie/top_rated"),
+        api("trending/tv/week"), api("tv/popular"),
+        api("discover/movie",{with_genres:28, sort_by:"popularity.desc"}),
+        api("discover/movie",{with_genres:27, sort_by:"popularity.desc"}),
+        api("discover/movie",{with_genres:878, sort_by:"popularity.desc"}),
+        api("discover/movie",{with_genres:35, sort_by:"popularity.desc"})
+      ]);
+      [trend,popM,topM,action,horror,scifi,comedy].forEach(d=>(d.results||[]).forEach(x=>x.media_type="movie"));
+      [trendTv,popTv].forEach(d=>(d.results||[]).forEach(x=>x.media_type="tv"));
+      home = {trend,popM,topM,trendTv,popTv,action,horror,scifi,comedy};
+      heroItems = (trend.results||[]).slice(0,5);
+      heroIdx=0;
+      renderHome(); restartHero();
+    }catch(e){
+      $("#loading").classList.add("hidden");
+      if(e.status===401){ showSetup("Your key stopped working — paste it again."); }
+      else $("#rows").replaceChildren(h("div",{class:"loading",style:"height:40vh",text:"Couldn’t load. Check your connection and refresh."}));
+    }
+  }
+  function renderHome(){
+    if(!home) return;
+    $("#loading").classList.add("hidden");
+    $("#hero").classList.remove("hidden");
+    renderHero();
+    const r = $("#rows");
+    r.replaceChildren(...[
+      row("Trending this week", home.trend.results, "", true),
+      row("Popular movies", home.popM.results),
+      row("Top rated of all time", home.topM.results),
+      row("Trending series", home.trendTv.results),
+      row("Action", home.action.results),
+      row("Sci-Fi", home.scifi.results),
+      row("Horror", home.horror.results),
+      row("Comedy", home.comedy.results),
+      row("Popular series", home.popTv.results)
+    ].filter(Boolean));
+  }
+
+  /* ---------- D-pad / arrow-key nav (for TV browsers & keyboards) ---------- */
+  document.addEventListener("keydown", e=>{
+    if(!/Arrow/.test(e.key)) return;
+    const f = document.activeElement;
+    if(!f || !f.classList || !f.classList.contains("focusable")) return;
+    const all = [...document.querySelectorAll(".focusable")].filter(el=>el.offsetParent!==null);
+    const i = all.indexOf(f); if(i<0) return;
+    let next;
+    if(e.key==="ArrowRight") next=all[i+1];
+    else if(e.key==="ArrowLeft") next=all[i-1];
+    else{
+      const r=f.getBoundingClientRect(), dir=e.key==="ArrowDown"?1:-1;
+      next = all.filter(el=>{const b=el.getBoundingClientRect(); return dir>0?b.top>r.bottom-4:b.bottom<r.top+4;})
+        .sort((a,b)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();
+          return (Math.abs(A.top-r.top)-Math.abs(B.top-r.top))||(Math.abs(A.left-r.left)-Math.abs(B.left-r.left));})[0];
+    }
+    if(next){ e.preventDefault(); next.focus(); next.scrollIntoView({block:"nearest", inline:"center", behavior:RED?"auto":"smooth"}); }
+  });
+
+  /* ---------- start ---------- */
+  if(KEY){ $("#app").classList.remove("hidden"); boot(); }
+  else showSetup();
+}
+</script>
+</body>
+</html>
